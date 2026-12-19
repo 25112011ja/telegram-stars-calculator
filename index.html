@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Telegram Stars Calculator — Compare App Store Fee vs Direct Gateway</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0b1020; color: #f8fafc; margin: 0; padding: 24px 16px; }
+    .card { max-width: 560px; margin: 0 auto; background: #131a30; border-radius: 16px; padding: 22px; border: 1px solid rgba(255,255,255,.12); }
+    input { width: 100%; font-size: 20px; padding: 10px; border-radius: 10px; border: 1px solid #334155; background: #0b1020; color: #fff; box-sizing: border-box; }
+    .row { display: flex; justify-content: space-between; margin: 12px 0; font-size: 16px; }
+    .btn { display: block; text-align: center; background: #f59e0b; color: #0b1020; font-weight: 800; padding: 14px; border-radius: 12px; text-decoration: none; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⭐ Telegram Stars Calculator</h1>
+    <p>Compare mobile store markup (~30%) vs direct gateway pricing.</p>
+    <input id="s" type="number" min="50" step="10" value="500" />
+    <div class="row"><span>App Store / Google Play:</span><strong id="st">$10.00</strong></div>
+    <div class="row"><span>Direct (@username):</span><strong id="dr">$7.50</strong></div>
+    <div class="row"><span>Savings:</span><strong id="sv" style="color:#10b981;">$2.50</strong></div>
+    <a class="btn" href="https://stars-redirect-bot.mamkincase-worker.workers.dev/stars-calculator?s=s8_gh_calc">Open Full Multi-Currency Calculator →</a>
+  </div>
+  <script>
+    const i = document.getElementById('s');
+    const u = () => {
+      const n = Math.max(1, +i.value || 0);
+      const a = n * 0.02, b = n * 0.015;
+      document.getElementById('st').textContent = '$' + a.toFixed(2) + ' / ' + Math.round(a * 41.8) + ' ₴';
+      document.getElementById('dr').textContent = '$' + b.toFixed(2) + ' / ' + Math.round(b * 41.8) + ' ₴';
+      document.getElementById('sv').textContent = '$' + (a - b).toFixed(2);
+    };
+    i.addEventListener('input', u); u();
+  </script>
+</body>
+</html>
